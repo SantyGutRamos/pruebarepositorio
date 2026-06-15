@@ -9,8 +9,8 @@ def validate_phone_format(value):
 
 class Teachers(BaseModel):
     names = models.CharField(max_length=100, db_column='names')
-    fatherSurname = models.CharField(max_length=100, db_column='fathersurname') # <-- Forzar minúscula de Supabase
-    motherSurname = models.CharField(max_length=100, db_column='mothersurname') # <-- Forzar minúscula de Supabase
+    fatherSurname = models.CharField(max_length=100, db_column='fathersurname') 
+    motherSurname = models.CharField(max_length=100, db_column='mothersurname') 
     specialty = models.CharField(max_length=150, null=True, blank=True, db_column='specialty')
     phone = models.CharField(max_length=20, null=True, blank=True, validators=[validate_phone_format], db_column='phone')
     gender = models.CharField(max_length=50, null=True, blank=True, db_column='gender')

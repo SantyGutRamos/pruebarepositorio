@@ -1,5 +1,5 @@
 from rest_framework import viewsets
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny # Solo si dejas el UserViewSet libre
 
 from .models.users import Users
 from .models.teachers import Teachers
@@ -15,18 +15,17 @@ from .serializers import (
     CoursesStudentsSerializer, CoursesStudentsDetailSerializer,
 )
 
-
 class UserViewSet(viewsets.ModelViewSet):
-    
     queryset = Users.objects.all()
-    permission_classes = [AllowAny]
+    # Si quieres que cualquiera pueda registrarse, dejas AllowAny. 
+    # Si solo los administradores crean usuarios, BORRA esta línea para que pida Token:
+    permission_classes = [AllowAny] 
     serializer_class = UserSerializer
 
 
 class TeacherViewSet(viewsets.ModelViewSet):
-
     queryset = Teachers.objects.all()
-    permission_classes = [AllowAny]
+    # SE ELIMINÓ: permission_classes = [AllowAny] -> Ahora hereda IsAuthenticated automáticamente
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
@@ -40,9 +39,8 @@ class TeacherViewSet(viewsets.ModelViewSet):
 
 
 class StudentViewSet(viewsets.ModelViewSet):
-
     queryset = Students.objects.all()
-    permission_classes = [AllowAny]
+    # SE ELIMINÓ: permission_classes = [AllowAny] -> Pide Token automáticamente
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
@@ -59,12 +57,10 @@ class StudentViewSet(viewsets.ModelViewSet):
 
 class CourseViewSet(viewsets.ModelViewSet):
     """
-    CRUD completo para Courses.
-    - list / create / update / delete → CourseSerializer (plano)
-    - retrieve (GET /{id}/)           → CourseDetailSerializer (anidado con Teacher + alumnos)
+    CRUD completo para Courses protegido con JWT.
     """
     queryset = Courses.objects.all()
-    permission_classes = [AllowAny]
+    # SE ELIMINÓ: permission_classes = [AllowAny] -> Pide Token automáticamente
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
@@ -80,9 +76,8 @@ class CourseViewSet(viewsets.ModelViewSet):
 
 
 class CoursesStudentsViewSet(viewsets.ModelViewSet):
-
     queryset = CoursesStudents.objects.all()
-    permission_classes = [AllowAny]
+    # SE ELIMINÓ: permission_classes = [AllowAny] -> Pide Token automáticamente
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
